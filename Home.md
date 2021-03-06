@@ -6,3 +6,17 @@ Our overall cost minimization approach involves 3 stages:
 i) Estimation, ii) Optimization and iii) Validation.
 
 ### i) Estimation
+Estimation stage takes the serverless function to be deployed as input. This function gets executed in various memory settings and its running time is measured for every setting. Measurements are currently repeated 10 times for every memory setting that is a multiple of 256 MB. The average of measurements for each setting is recorded. Then regression analysis (curve fitting) is performed to find a model that describes the relation between the available memory for the function and its running time.
+
+### ii) Optimization
+Optimization stage takes the result of regression analysis as input. This result is actually the running time (t) as a function of the available memory (f (m)). This function is used both for defining the objective function and for defining one of the constraints in the optimization process since t must be kept below a certain limit for not compromising the quality of service.
+The second input of the Optimization stage is the configuration space for the deployment of a serverless function. This basically
+specifies the possible memory settings that can be used. The model used for optimization is listed as following;
+
+z = min m × f (m)
+            s.t .
+          m ≤ MAX,
+          m ≥ MIN,
+ m − w × STEP = 0,
+            w ≥ 0,
+    f (m) ≤ LIMIT
