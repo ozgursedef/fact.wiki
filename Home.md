@@ -14,8 +14,8 @@ The second input of the Optimization stage is the configuration space for the de
 specifies the possible memory settings that can be used. The model used for optimization is listed as following;
 
 `z = min m × f (m) 
- s.t.`
-          m ≤ MAX,
+ s.t.
+ m ≤ MAX,`
           m ≥ MIN,
 
  m − w × STEP = 0,
