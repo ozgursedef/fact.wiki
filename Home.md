@@ -38,3 +38,7 @@ specifies the possible memory settings that can be used. The model used for opti
 The objective is to minimize m × f (m). f (m) gives the running time of the function, t in terms of m. These two factors, m and t are the only controlled contributing factors for cost. The first 4 constraints are defined based on the configuration space. The first and second constraints define the maximum (MAX ) and minimum (MIN ) memory settings available, respectively. The third and the fourth constraints specify the step size (STEP). These two equations basically enforce that m is a multiple of STEP, i.e., m ≡ 0mod (STEP). For instance, one can allocate memory for AWS Lambda functions as multiples of 64 MB. Hence, the STEP parameter should be set as
 64 for AWS. The last constraint specifies the limit on t (LIMIT), which is specified as a function of m (i.e., f (m)) as derived
 in the Estimation stage. The model is instantiated with concrete values for parameters MAX, MIN, STEP, LIMIT and solving this model instance provides the optimal value of m for the server configuration.
+
+### 3) Validation
+
+The Validation stage takes the computed m and runs a number of tests to validate that t remains below the specified limit for this setting. We currently set the number of tests as 100. Performance measurements are reported as a result of this stage. In case the validation fails, the process should start over with the Estimation stage and redefinition of constraints 
