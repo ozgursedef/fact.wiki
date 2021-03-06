@@ -15,16 +15,16 @@ Optimization stage takes the result of regression analysis as input. This result
 The second input of the Optimization stage is the configuration space for the deployment of a serverless function. This basically
 specifies the possible memory settings that can be used. The model used for optimization is listed as following;
 
-        `z = min m × f (m)`
+         z = min m × f (m)
 
-        `s.t.`
+                      s.t.
 
-        `m ≤ MAX,`
+                  m ≤ MAX,
 
-        `m ≥ MIN,`
+                  m ≥ MIN,
 
-        `m − w × STEP = 0,`
+         m − w × STEP = 0,
 
-        `w ≥ 0,`
+                    w ≥ 0,
 
-        `f (m) ≤ LIMIT`
+             f (m) ≤ LIMIT
