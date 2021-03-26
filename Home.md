@@ -1,5 +1,5 @@
 # FACT (FaaS Cost Minimization Tool)
-## Cost Minimization for Deploying Serverless Functions
+## Cost Minimization inFunction-as-a-Service Computing
 Deployment of serverless functions are subject to costs that are calculated based on a number of factors. One of these factors is the amount of memory reserved on the deployed server. Reservation of excessive memory increases costs unnecessarily. On the other hand, increasing the **amount of available memory** decreases the function execution time, which is also a factor that contributes to cost. Moreover, insufficient memory can degrade the quality of service. We propose _an automated approach_ for optimizing the amount of memory to be reserved for servers where functions are deployed. 
 
 ![](https://drive.google.com/thumbnail?id=13o871r70oQBTE3DwlT126CU3I1F49Iu2&sz=w500-h300)
